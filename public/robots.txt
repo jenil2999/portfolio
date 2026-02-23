@@ -1,0 +1,44 @@
+User-agent: *
+Allow: /
+Allow: *.js
+Allow: *.css
+Allow: *.json
+
+# AI Crawlers - OpenAI
+User-agent: GPTBot
+Allow: /
+Crawl-delay: 1
+
+# AI Crawlers - Anthropic Claude
+User-agent: Claude-Web
+Allow: /
+Crawl-delay: 1
+
+User-agent: CCBot
+Allow: /
+Crawl-delay: 1
+
+# AI Crawlers - Google
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+# AI Crawlers - Other
+User-agent: facebookexternalhit
+Allow: /
+
+User-agent: Twitterbot
+Allow: /
+
+User-agent: linkedinbot
+Allow: /
+
+User-agent: WhatsApp
+Allow: /
+
+User-agent: Slurp
+Allow: /
+
+Sitemap: https://a-portfolioo.netlify.app/sitemap.xml

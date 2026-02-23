@@ -1,0 +1,210 @@
+@import "tailwindcss";
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: #0d0d0d;
+  /* Even darker modern dark background */
+  color: white;
+  transition: background-color 0.5s ease;
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+body.custom-cursor-active .global-blob {
+  opacity: 0;
+  scale: 0.5;
+}
+
+@keyframes tilt {
+
+  0%,
+  100% {
+    transform: rotate(-10deg);
+  }
+
+  20% {
+    transform: rotate(12deg);
+  }
+
+  40% {
+    transform: rotate(-8deg);
+  }
+
+  60% {
+    transform: rotate(8deg);
+  }
+
+  80% {
+    transform: rotate(-6deg);
+  }
+}
+
+.animate-tilt {
+  display: inline-block;
+  animation: tilt 2s ease-in-out infinite;
+  transform-origin: 70% 80%;
+  animation-delay: 2s;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0f1010;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2a2d2d;
+  border-radius: 4px;
+  border: 1px solid #191a1a;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #353939;
+}
+
+::-webkit-scrollbar-corner {
+  background: #0f1010;
+}
+
+/* Firefox scrollbar */
+html,
+body {
+  scrollbar-width: thin;
+  scrollbar-color: #2a2d2d #0f1010;
+}
+
+/* ============================= */
+/* ✨ Shiny Text Animation Effect */
+/* ============================= */
+
+@keyframes shine {
+  0% {
+    background-position: 200% center;
+  }
+
+  100% {
+    background-position: -200% center;
+  }
+}
+
+.animate-shine {
+  background-image: linear-gradient(120deg,
+      #ffffff 0%,
+      #b5b5b5 20%,
+      #ffffff 40%,
+      #ffffff 60%,
+      #b5b5b5 80%,
+      #ffffff 100%);
+  background-size: 200% 100%;
+
+  animation: shine 5s linear infinite;
+}
+
+
+
+@keyframes star-movement-bottom {
+  0% {
+    transform: translate(0%, 0%);
+    opacity: 1;
+  }
+
+  100% {
+    transform: translate(-100%, 0%);
+    opacity: 0;
+  }
+}
+
+@keyframes star-movement-top {
+  0% {
+    transform: translate(0%, 0%);
+    opacity: 1;
+  }
+
+  100% {
+    transform: translate(100%, 0%);
+    opacity: 0;
+  }
+}
+
+.animate-star-movement-bottom {
+  animation: star-movement-bottom 8s linear infinite alternate;
+}
+
+.animate-star-movement-top {
+  animation: star-movement-top 8s linear infinite alternate;
+}
+
+/* ============================= */
+/* ✨ Metal Text Spotlight Effect */
+/* ============================= */
+
+.metal-text {
+  position: relative;
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(249, 115, 22, 0.4);
+  background: transparent;
+  -webkit-background-clip: text;
+  background-clip: text;
+  z-index: 1;
+  -webkit-mask-image: linear-gradient(to bottom, black 50%, transparent 100%);
+  mask-image: linear-gradient(to bottom, black 50%, transparent 100%);
+  transition: all 0.5s cubic-bezier(0.215, 0.61, 0.355, 1);
+}
+
+.metal-text::after {
+  content: attr(data-text);
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  color: transparent;
+
+  /* Intense Liquid Orange Blob */
+  background-image: radial-gradient(circle 350px at var(--mouse-x, -500px) var(--mouse-y, -500px),
+      rgba(249, 115, 22, 0.95) 0%,
+      rgba(249, 115, 22, 0.6) 20%,
+      rgba(249, 115, 22, 0.2) 50%,
+      transparent 80%);
+  background-attachment: fixed;
+
+  -webkit-background-clip: text;
+  background-clip: text;
+
+  opacity: 0;
+  transition: opacity 0.6s ease-out;
+  pointer-events: none;
+}
+
+.metal-text-group:hover .metal-text::after {
+  opacity: 1;
+}
+
+/* Maintain outline - only the blob reveals solid color */
+.metal-text-group:hover .metal-text {
+  -webkit-text-stroke: 1.5px rgba(249, 115, 22, 0.4);
+  background: transparent;
+}
+
+
+/* Remove arrows from number inputs */
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  appearance: none;
+  margin: 0;
+}
+
+input[type=number] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
