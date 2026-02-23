@@ -6,59 +6,6 @@ import { RiArrowRightUpLine } from "react-icons/ri";
 import ShinyText from "./ShinyText/ShinyText";
 import { supabase } from "../supabase";
 
-const CustomCursor = ({ isHovered }) => {
-  const mouseX = useMotionValue(-100);
-  const mouseY = useMotionValue(-100);
-
-  const springConfig = { damping: 25, stiffness: 250 };
-  const cursorX = mouseX;
-  const cursorY = mouseY;
-
-  useEffect(() => {
-    if (isHovered) {
-      document.body.classList.add('custom-cursor-active');
-    } else {
-      document.body.classList.remove('custom-cursor-active');
-    }
-    return () => document.body.classList.remove('custom-cursor-active');
-  }, [isHovered]);
-
-  useEffect(() => {
-    const handleMouseMove = (e) => {
-      mouseX.set(e.clientX);
-      mouseY.set(e.clientY);
-    };
-    window.addEventListener("mousemove", handleMouseMove, { passive: true });
-    return () => window.removeEventListener("mousemove", handleMouseMove);
-  }, [mouseX, mouseY]);
-
-  return (
-    <div className="fixed inset-0 pointer-events-none z-[100]">
-      <AnimatePresence mode="wait">
-        {isHovered && (
-          <motion.div
-            style={{
-              left: cursorX,
-              top: cursorY,
-              x: "-50%",
-              y: "-50%",
-              position: "fixed"
-            }}
-            initial={{ scale: 0, opacity: 0 }}
-            animate={{ scale: 1, opacity: 1 }}
-            exit={{ scale: 0, opacity: 0 }}
-            className="flex items-center justify-center p-2 will-change-transform"
-          >
-            <div className="flex gap-1 text-3xl filter drop-shadow-[0_0_10px_rgba(255,255,255,0.6)]">
-              <span>👀</span>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </div>
-  );
-};
-
 const renderFormattedText = (text) => {
   if (!text || typeof text !== 'string') return text;
 
@@ -84,15 +31,18 @@ const renderFormattedText = (text) => {
   });
 };
 
-const ProjectBar = ({ project, index, onHover }) => {
+const ProjectBar = ({ project, index }) => {
   const [isHovered, setIsHovered] = useState(false);
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
 
+  const springConfig = { damping: 20, stiffness: 100 };
+  const smoothX = useSpring(mouseX, springConfig);
+  const smoothY = useSpring(mouseY, springConfig);
+
   const handleMouseMove = (e) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    mouseX.set(e.clientX - rect.left);
-    mouseY.set(e.clientY - rect.top);
+    mouseX.set(e.clientX);
+    mouseY.set(e.clientY);
   };
 
   return (
@@ -104,13 +54,11 @@ const ProjectBar = ({ project, index, onHover }) => {
       onMouseMove={handleMouseMove}
       onMouseEnter={() => {
         setIsHovered(true);
-        onHover(true);
       }}
       onMouseLeave={() => {
         setIsHovered(false);
-        onHover(false);
       }}
-      className="group relative border-b border-white/10 py-8 first:border-t hover:bg-white/[0.01] transition-colors duration-500 cursor-none"
+      className="group relative border-b border-white/10 py-8 first:border-t hover:bg-white/[0.01] transition-colors duration-500 cursor-pointer"
     >
       <Link to={`/project/${project.id}`} className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 px-4">
         {/* Project Info */}
@@ -157,15 +105,15 @@ const ProjectBar = ({ project, index, onHover }) => {
             exit={{ opacity: 0, scale: 0.8, rotate: -5 }}
             style={{
               position: "fixed",
-              left: "50%",
-              top: "50%",
-              x: mouseX,
-              y: mouseY,
+              left: smoothX,
+              top: smoothY,
+              x: 20, // Offset slightly to right of cursor
+              y: 20, // Offset slightly below cursor
               pointerEvents: "none",
             }}
-            className="hidden lg:block z-[40] w-80 aspect-[16/10] overflow-hidden rounded-xl shadow-2xl border-2 border-orange-500/20"
+            className="hidden lg:block z-[40] w-96 aspect-[16/10] overflow-hidden rounded-2xl shadow-[0_30px_60px_-15px_rgba(0,0,0,0.7)] border border-white/20"
           >
-            <div className="absolute inset-0 bg-orange-500/10 mix-blend-overlay" />
+            <div className="absolute inset-0 bg-orange-500/5 mix-blend-overlay" />
             <img
               src={project.cover_image || project.images?.[0]}
               alt={project.title}
@@ -185,7 +133,6 @@ const Projects = () => {
   const [showAll, setShowAll] = useState(false);
   const [dynamicProjects, setDynamicProjects] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [isHoveringCard, setIsHoveringCard] = useState(false);
 
   useEffect(() => {
     const fetchProjects = async () => {
@@ -214,7 +161,6 @@ const Projects = () => {
 
   return (
     <section id="projects" className="relative pb-10 overflow-hidden">
-      <CustomCursor isHovered={isHoveringCard} />
 
       <div className="max-w-8xl mx-auto px-6 relative z-10">
         <motion.div
@@ -256,7 +202,6 @@ const Projects = () => {
                 key={project.id}
                 project={project}
                 index={index}
-                onHover={setIsHoveringCard}
               />
             ))
           )}

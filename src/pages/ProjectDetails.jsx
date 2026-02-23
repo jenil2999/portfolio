@@ -228,7 +228,10 @@ const ProjectDetails = () => {
                 >
                     {/* Project Images */}
                     <div className="space-y-6 w-full">
-                        <div className="w-full rounded-lg overflow-hidden border border-white/10 bg-white/5 relative group aspect-[16/10] shadow-2xl shadow-black/50">
+                        <div
+                            className={`w-full rounded-lg border border-white/10 bg-white/5 relative group shadow-2xl shadow-black/50 ${project.aspect_ratio !== 'auto' ? 'overflow-hidden' : ''}`}
+                            style={{ aspectRatio: project.aspect_ratio && project.aspect_ratio !== 'auto' ? project.aspect_ratio.replace('/', ' / ') : 'auto' }}
+                        >
                             <AnimatePresence mode="wait">
                                 <motion.img
                                     key={activeImage}
@@ -238,7 +241,7 @@ const ProjectDetails = () => {
                                     animate={{ opacity: 1 }}
                                     exit={{ opacity: 0 }}
                                     transition={{ duration: 0.4 }}
-                                    className="absolute inset-0 w-full h-full object-cover"
+                                    className={project.aspect_ratio === 'auto' ? "w-full h-auto rounded-lg" : "absolute inset-0 w-full h-full object-cover"}
                                 />
                             </AnimatePresence>
 
@@ -309,9 +312,11 @@ const ProjectDetails = () => {
 
                         <div className="text-white/80 text-sm md:text-md leading-relaxed space-y-4">
                             <p className="text-sm md:text-md whitespace-pre-wrap">{renderFormattedText(project.description)}</p>
-                            <p className="text-white/60 text-sm md:text-md italic pl-4 border-l-2 border-white/20 whitespace-pre-wrap">
-                                {renderFormattedText(project.projectGoal) || "This project showcases modern development practices, focusing on performance, accessibility, and user experience. It functions as a comprehensive solution solving real-world problems."}
-                            </p>
+                            {project.projectGoal && (
+                                <p className="text-white/60 text-sm md:text-md italic pl-4 border-l-2 border-white/20 whitespace-pre-wrap">
+                                    {renderFormattedText(project.projectGoal)}
+                                </p>
+                            )}
                         </div>
 
 
@@ -339,35 +344,35 @@ const ProjectDetails = () => {
                 >
 
 
-                    <motion.div
-                        variants={{
-                            hidden: { opacity: 0, y: 20 },
-                            visible: { opacity: 1, y: 0, transition: { duration: 0.5 } }
-                        }}
-                        className="bg-white/[0.03] p-5 md:p-6 rounded-lg border border-white/10 hover:border-white/20 transition-all duration-500 group relative overflow-hidden w-full max-w-2xl mx-auto"
-                    >
-                        {/* Accent glow */}
-                        <div className="absolute top-0 left-0 w-full h-[2px] bg-gradient-to-r from-transparent via-white/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                    {project.developmentProcess && (
+                        <motion.div
+                            variants={{
+                                hidden: { opacity: 0, y: 20 },
+                                visible: { opacity: 1, y: 0, transition: { duration: 0.5 } }
+                            }}
+                            className="bg-white/[0.03] p-5 md:p-6 rounded-lg border border-white/10 hover:border-white/20 transition-all duration-500 group relative overflow-hidden w-full max-w-2xl mx-auto"
+                        >
+                            {/* Accent glow */}
+                            <div className="absolute top-0 left-0 w-full h-[2px] bg-gradient-to-r from-transparent via-white/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
 
-                        <div className="flex items-center gap-3 mb-5">
-                            <div className="p-2.5 bg-orange-500/10 rounded-lg border border-orange-500/20">
-                                <RiLightbulbFlashLine className="text-orange-500" size={20} />
+                            <div className="flex items-center gap-3 mb-5">
+                                <div className="p-2.5 bg-orange-500/10 rounded-lg border border-orange-500/20">
+                                    <RiLightbulbFlashLine className="text-orange-500" size={20} />
+                                </div>
+                                <div>
+                                    <h3 className="text-base md:text-lg font-bold text-white">My Process</h3>
+                                    <p className="text-[10px] text-white/30 uppercase tracking-widest font-bold">How I built it</p>
+                                </div>
                             </div>
-                            <div>
-                                <h3 className="text-base md:text-lg font-bold text-white">My Process</h3>
-                                <p className="text-[10px] text-white/30 uppercase tracking-widest font-bold">How I built it</p>
-                            </div>
-                        </div>
 
-                        {project.developmentProcess ? (
                             <div className="space-y-3 pt-3 border-t border-white/5">
-                                {project.developmentProcess.split('\n').filter(line => line.trim()).map((step, index) => (
+                                {project.developmentProcess.split('\n').filter(line => line.trim()).map((step, index, arr) => (
                                     <div key={index} className="flex items-start gap-3 group/step">
                                         <div className="flex flex-col items-center flex-shrink-0">
                                             <div className="w-6 h-6 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-[9px] font-black text-white/30 group-hover/step:bg-white/15 group-hover/step:border-white/20 group-hover/step:text-white transition-all">
                                                 {index + 1}
                                             </div>
-                                            {index < project.developmentProcess.split('\n').filter(l => l.trim()).length - 1 && (
+                                            {index < arr.length - 1 && (
                                                 <div className="w-px h-3 bg-white/5 mt-1" />
                                             )}
                                         </div>
@@ -377,12 +382,8 @@ const ProjectDetails = () => {
                                     </div>
                                 ))}
                             </div>
-                        ) : (
-                            <p className="text-white/50 text-xs leading-relaxed pt-3 border-t border-white/5">
-                                Followed agile methodologies with continuous integration and deployment pipelines to ensure high code quality.
-                            </p>
-                        )}
-                    </motion.div>
+                        </motion.div>
+                    )}
                 </motion.div>
 
 

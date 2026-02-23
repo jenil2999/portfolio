@@ -269,7 +269,7 @@ const Dashboard = () => {
                                 value={secretCode}
                                 onChange={(e) => setSecretCode(e.target.value)}
                                 placeholder="Secret Code"
-                                className="w-full px-6 py-4 rounded-lg bg-orange-500/5 border border-orange-500/20 text-white placeholder-white/20 focus:outline-none focus:border-orange-500/50 focus:bg-orange-500/10 transition-all text-sm"
+                                className="w-full px-6 py-4 rounded-lg bg-white/5 border border-orange-500/20 text-white placeholder-white/20 focus:outline-none focus:border-orange-500/50 transition-all text-sm"
                             />
                             {error && <p className="text-red-400 text-xs mt-2 ml-2">{error}</p>}
                         </div>
@@ -493,7 +493,7 @@ const Dashboard = () => {
                                             )}
                                         </div>
                                         <div className="overflow-hidden">
-                                            <h4 className="text-sm font-bold text-white group-hover:text-blue-400 transition-colors uppercase tracking-tight truncate">{p.title}</h4>
+                                            <h4 className="text-sm font-bold text-white group-hover:text-orange-400 transition-colors uppercase tracking-tight truncate">{p.title}</h4>
                                             <p className="text-[10px] text-white/20 font-black uppercase tracking-widest truncate">{p.category}</p>
                                         </div>
                                     </div>
@@ -768,7 +768,7 @@ const Dashboard = () => {
                                 <button
                                     onClick={handleUpdateViews}
                                     disabled={isUpdatingViews}
-                                    className="w-full py-4 rounded-lg bg-white text-black font-black uppercase text-[10px] tracking-[0.2em] hover:bg-gray-200 transition-all disabled:opacity-50 cursor-pointer"
+                                    className="w-full py-4 rounded-lg bg-orange-500 text-white font-black uppercase text-[10px] tracking-[0.2em] hover:bg-orange-600 shadow-[0_0_15px_rgba(249,115,22,0.2)] transition-all disabled:opacity-50 cursor-pointer"
                                 >
                                     {isUpdatingViews ? <><RiLoader4Line className="animate-spin inline" /> Updating...</> : 'Save Analytics'}
                                 </button>

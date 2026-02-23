@@ -209,7 +209,7 @@ const ProjectManager = () => {
                                 value={secretCode}
                                 onChange={(e) => setSecretCode(e.target.value)}
                                 placeholder="Secret Code"
-                                className="w-full px-6 py-4 rounded-lg bg-orange-500/5 border border-orange-500/20 text-white placeholder-white/20 focus:outline-none focus:border-orange-500/50 focus:bg-orange-500/10 transition-all text-sm"
+                                className="w-full px-6 py-4 rounded-lg bg-white/5 border border-orange-500/20 text-white placeholder-white/20 focus:outline-none focus:border-orange-500/50 transition-all text-sm"
                             />
                             {error && <p className="text-red-400 text-xs mt-2 ml-2">{error}</p>}
                         </div>

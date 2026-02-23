@@ -26,7 +26,7 @@ const Admin = () => {
         category: '',
         description: '',
         projectGoal: '',
-        projectGoal: '',
+        aspect_ratio: '16/10',
         tech: [],
         features: '',
         techStackDescription: '',
@@ -43,6 +43,7 @@ const Admin = () => {
     const [techInput, setTechInput] = useState('');
     const [isDragActive, setIsDragActive] = useState(false);
     const [categoryOpen, setCategoryOpen] = useState(false);
+    const [aspectOpen, setAspectOpen] = useState(false);
     const [undoStack, setUndoStack] = useState([]);
 
     const CATEGORY_OPTIONS = [
@@ -64,6 +65,15 @@ const Admin = () => {
         'Copywriting',
         'Graphic Design',
         'Other'
+    ];
+
+    const ASPECT_RATIO_OPTIONS = [
+        { label: 'Standard (16:10)', value: '16/10' },
+        { label: 'Widescreen (16:9)', value: '16/9' },
+        { label: 'Classic (4:3)', value: '4/3' },
+        { label: 'Square (1:1)', value: '1/1' },
+        { label: 'Vertical / Story (9:16)', value: '9/16' },
+        { label: 'Auto', value: 'auto' }
     ];
 
     // Auto-generate slug from title
@@ -342,7 +352,7 @@ const Admin = () => {
                                 value={secretCode}
                                 onChange={(e) => setSecretCode(e.target.value)}
                                 placeholder="Secret Code"
-                                className="w-full px-6 py-4 rounded-lg bg-orange-500/5 border border-orange-500/20 text-white placeholder-white/20 focus:outline-none focus:border-orange-500/50 focus:bg-orange-500/10 transition-all text-sm"
+                                className="w-full px-6 py-4 rounded-lg bg-white/5 border border-orange-500/20 text-white placeholder-white/20 focus:outline-none focus:border-orange-500/50 transition-all text-sm"
                             />
                             {error && <p className="text-red-400 text-xs mt-2 ml-2">{error}</p>}
                         </div>
@@ -536,6 +546,64 @@ const Admin = () => {
                                     </Droppable>
                                 </DragDropContext>
                             )}
+
+                            {/* Aspect Ratio Selector */}
+                            <div className="space-y-1 mt-4 relative">
+                                <label className="text-[11px] font-bold uppercase tracking-wider text-white/40 ml-1">Image Aspect Ratio</label>
+                                <motion.button
+                                    type="button"
+                                    onClick={() => setAspectOpen(!aspectOpen)}
+                                    whileTap={{ scale: 0.98 }}
+                                    className={`w-full px-4 py-2.5 rounded-lg bg-white/5 border text-sm focus:outline-none transition-all duration-200 flex items-center justify-between cursor-pointer ${aspectOpen ? 'border-orange-500/50 bg-orange-500/10' : 'border-white/10 hover:border-orange-500/20'}`}
+                                >
+                                    <span className={project.aspect_ratio ? 'text-white' : 'text-white/30'}>
+                                        {ASPECT_RATIO_OPTIONS.find(opt => opt.value === project.aspect_ratio)?.label || 'Standard (16:10)'}
+                                    </span>
+                                    <motion.span animate={{ rotate: aspectOpen ? 180 : 0 }} transition={{ duration: 0.2, ease: 'easeInOut' }}>
+                                        <RiArrowDownSLine className="text-white/40" size={18} />
+                                    </motion.span>
+                                </motion.button>
+                                <AnimatePresence>
+                                    {aspectOpen && (
+                                        <>
+                                            <div className="fixed inset-0 z-30" onClick={() => setAspectOpen(false)} />
+                                            <motion.div
+                                                initial={{ opacity: 0, y: -8, scale: 0.96 }}
+                                                animate={{ opacity: 1, y: 0, scale: 1 }}
+                                                exit={{ opacity: 0, y: -8, scale: 0.96 }}
+                                                transition={{ type: 'spring', stiffness: 400, damping: 25 }}
+                                                className="absolute top-full left-0 right-0 mt-1 z-40 rounded-lg bg-[#0d0d0d] backdrop-blur-xl border border-white/10 shadow-2xl shadow-black/40 p-1 max-h-[240px] overflow-y-auto"
+                                                style={{ scrollbarWidth: 'thin', scrollbarColor: 'rgba(255,255,255,0.1) transparent' }}
+                                            >
+                                                {ASPECT_RATIO_OPTIONS.map((option, i) => (
+                                                    <motion.button
+                                                        key={option.value}
+                                                        type="button"
+                                                        initial={{ opacity: 0, x: -8 }}
+                                                        animate={{ opacity: 1, x: 0 }}
+                                                        transition={{ delay: i * 0.03, duration: 0.15 }}
+                                                        onClick={() => {
+                                                            setProject({ ...project, aspect_ratio: option.value });
+                                                            setAspectOpen(false);
+                                                        }}
+                                                        className={`w-full px-3.5 py-2 text-sm text-left flex items-center justify-between rounded-md transition-all duration-150 cursor-pointer ${project.aspect_ratio === option.value
+                                                            ? 'bg-orange-500 text-white'
+                                                            : 'text-white/50 hover:bg-orange-500/10 hover:text-white'
+                                                            }`}
+                                                    >
+                                                        {option.label}
+                                                        {project.aspect_ratio === option.value && (
+                                                            <motion.span initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ type: 'spring', stiffness: 500 }}>
+                                                                <RiCheckLine size={14} className="text-white/50" />
+                                                            </motion.span>
+                                                        )}
+                                                    </motion.button>
+                                                ))}
+                                            </motion.div>
+                                        </>
+                                    )}
+                                </AnimatePresence>
+                            </div>
                         </div>
 
                         {/* General Info */}
