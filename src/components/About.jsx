@@ -120,9 +120,9 @@ const About = () => {
               initial={{ opacity: 0, scale: 0.95 }}
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
-              className="grid grid-cols-2 md:grid-cols-3 gap-4"
+              className="grid grid-cols-2 md:grid-cols-3 gap-4 py-4"
             >
-              <div className="md:col-span-2 p-8 rounded-3xl bg-white/[0.03] border border-white/10 flex flex-col justify-between group hover:bg-orange-500/10 hover:border-orange-500/30 transition-all duration-500">
+              <div className="col-span-2 p-8 rounded-3xl bg-white/[0.03] border border-white/10 flex flex-col justify-between group hover:bg-orange-500/10 hover:border-orange-500/30 transition-all duration-500">
                 <div className="flex justify-between items-start">
                   <div className="p-3 rounded-2xl bg-orange-500/10 text-orange-500">
                     <RiBarChartGroupedLine size={32} />

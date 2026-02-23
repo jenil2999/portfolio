@@ -60,38 +60,53 @@ const ProjectBar = ({ project, index }) => {
       }}
       className="group relative border-b border-white/10 py-8 first:border-t hover:bg-white/[0.01] transition-colors duration-500 cursor-pointer"
     >
-      <Link to={`/project/${project.id}`} className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 px-4">
+      <Link to={`/project/${project.id}`} className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 px-4 w-full">
         {/* Project Info */}
-        <div className="flex items-center gap-6 md:gap-12 z-10 w-full md:w-auto">
-          <span className="text-orange-500/40 font-mono text-sm md:text-base">
-            0{index + 1}
-          </span>
-          <div className="flex flex-col">
-            <h3 className="text-2xl md:text-4xl lg:text-5xl font-bold text-white group-hover:text-orange-500 transition-colors duration-300">
-              {project.title}
-            </h3>
-            <div className="flex items-center gap-3 mt-2">
-              <span className="px-2 py-0.5 rounded-full bg-orange-500/10 border border-orange-500/20 text-[10px] font-bold text-orange-400 uppercase tracking-widest">
-                {project.category || "Project"}
-              </span>
-              <div className="hidden md:flex gap-2">
-                {project.tech?.slice(0, 3).map((t, i) => (
-                  <span key={i} className="text-[10px] text-white/30 uppercase tracking-wider">
-                    {t}
-                  </span>
-                ))}
+        <div className="flex flex-col gap-4 w-full md:w-auto z-10">
+          <div className="flex items-center gap-4 md:gap-12 w-full md:w-auto">
+            <span className="text-orange-500/40 font-mono text-sm md:text-base md:w-8">
+              0{index + 1}
+            </span>
+            <div className="flex flex-col">
+              <h3 className="text-2xl md:text-3xl lg:text-5xl font-bold text-white group-hover:text-orange-500 transition-colors duration-300 pr-4">
+                {project.title}
+              </h3>
+              <div className="flex items-center gap-3 mt-2">
+                <span className="px-2 py-0.5 rounded-full bg-orange-500/10 border border-orange-500/20 text-[10px] whitespace-nowrap font-bold text-orange-400 uppercase tracking-widest">
+                  {project.category || "Project"}
+                </span>
+                <div className="hidden md:flex gap-2">
+                  {project.tech?.slice(0, 3).map((t, i) => (
+                    <span key={i} className="text-[10px] text-white/30 uppercase tracking-wider">
+                      {t}
+                    </span>
+                  ))}
+                </div>
               </div>
             </div>
+          </div>
+
+          {/* Mobile Image */}
+          <div className="w-full aspect-[16/9] rounded-xl overflow-hidden md:hidden mt-2 border border-white/10 relative group-hover:border-orange-500/30 transition-colors duration-500">
+            <div className="absolute inset-0 bg-orange-500/5 mix-blend-overlay z-10" />
+            <img
+              src={project.cover_image || project.images?.[0]}
+              alt={project.title}
+              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+            />
           </div>
         </div>
 
         {/* Action Button */}
-        <div className="flex items-center gap-4 z-10 self-end md:self-auto">
+        <div className="flex items-center justify-between w-full md:w-auto gap-4 z-10">
+          <span className="md:hidden text-white/60 text-xs font-bold uppercase tracking-widest">
+            View Details
+          </span>
           <span className="hidden md:block text-white/20 text-xs font-bold uppercase tracking-[0.2em] group-hover:text-white group-hover:tracking-[0.3em] transition-all duration-500">
             View Case Study
           </span>
-          <div className="w-12 h-12 rounded-full border border-white/20 flex items-center justify-center group-hover:bg-orange-500 group-hover:border-orange-500 transition-all duration-500">
-            <RiArrowRightUpLine className="text-xl text-white group-hover:scale-110 transition-transform" />
+          <div className="w-10 h-10 md:w-12 md:h-12 shrink-0 rounded-full border border-white/20 flex items-center justify-center group-hover:bg-orange-500 group-hover:border-orange-500 transition-all duration-500">
+            <RiArrowRightUpLine className="text-lg md:text-xl text-white group-hover:scale-110 transition-transform" />
           </div>
         </div>
       </Link>
